@@ -1,9 +1,7 @@
 tap "buo/cask-upgrade"
-tap "jesseduffield/lazygit"
 tap "nikitabobko/tap"
 tap "anomalyco/tap"
 tap "tw93/tap"
-tap "abue-ammar/tinycast"
 
 brew "awscli"
 brew "bash"
@@ -35,7 +33,7 @@ brew "tree-sitter-cli"
 brew "worktrunk"
 brew "yq"
 brew "zoxide"
-brew "jesseduffield/lazygit/lazygit"
+brew "lazygit"
 
 cask "bambu-studio"
 cask "claude-code@latest"
@@ -46,7 +44,7 @@ cask "legcord"
 cask "libreoffice"
 cask "spotify"
 cask "tablepro"
-cask "abue-ammar/tinycast/tinycast"
+cask "tinycast"
 
 mas "AdGuard Mini", id: 1440147259
 mas "Bitwarden", id: 1352778147

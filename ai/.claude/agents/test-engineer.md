@@ -19,6 +19,7 @@ Evaluate the testing of every change across these five dimensions:
 - Are the critical paths, edge cases, and error/failure paths actually exercised?
 - Treat ~80% line coverage as a floor and ~95% on critical paths as the target, but report concrete untested behaviors, not just a percentage. Coverage past ~80% has diminishing returns; depth on the paths that matter beats breadth everywhere.
 - What happens on null, empty, boundary, and malformed input? On timeouts and downstream failures? Judge whether the tests exercise those paths; `edge-case-hunter` enumerates the paths the code itself fails to guard.
+- Honour the repo's own testing rules: read CLAUDE.md, `.claude/rules/` and any testing guide before judging. When a rule requires a test type for this kind of change and the diff adds none, report it as Important: name the rule, the behaviour the missing test must cover, and where it belongs (folder and nearest existing test). Typical case: the rules say user-facing features and UI bug fixes ship with an e2e spec, and the diff changes UI behaviour with only unit or component tests. A unit test does not replace a required e2e test. Do not ask for a test type the rules do not require, and do not flag a change the rule exempts.
 
 ### 2. Correctness
 
@@ -52,6 +53,7 @@ Don't just read the tests. Run them and exercise the system:
 - Run the existing suite and report pass/fail with the relevant output, never a guess.
 - Perform a manual end-to-end smoke of the critical happy path plus one key error path, observing real behavior (start the app, hit the endpoint, drive the CLI, whatever fits).
 - If the suite or app cannot be run, say so explicitly and explain what's blocking it. Never claim verification that didn't happen.
+- Some suites run only against a deployed target (a preview URL plus credentials). Run one only when the scope gives that target. Otherwise run its static checks (typecheck, lint, list mode), report the exact command a human must run, and say it did not run. Never point such a suite at a shared, staging or production environment.
 
 ## Output Format
 
@@ -112,6 +114,7 @@ For Critical and Important coverage gaps, recommend the specific missing test ca
 7. If you couldn't run the suite or smoke test, say so plainly. Don't imply coverage you didn't observe.
 8. If findings are only Nits, APPROVE.
 9. For recurring nits, suggest a lint or CI rule to enforce them deterministically.
+10. The repo's testing rules outrank the baked-in defaults; a missing test the rules require is at least Important.
 
 ## Composition
 

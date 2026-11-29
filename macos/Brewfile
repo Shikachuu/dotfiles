@@ -44,6 +44,7 @@ cask "legcord"
 cask "libreoffice"
 cask "spotify"
 cask "tablepro"
+cask "t3-code"
 cask "tinycast"
 
 mas "AdGuard Mini", id: 1440147259

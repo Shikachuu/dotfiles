@@ -37,17 +37,7 @@ Never ask the user something the code answers.
 
 ## 3. Ambiguity scan
 
-Walk this checklist silently against the prompt and the facts:
-
-- Scope: what is in, what is out
-- Users and actors
-- Data: entities, sources, lifetimes
-- UX and flow
-- Integrations and external systems
-- Edge cases and error handling
-- Constraints: performance, security, compatibility
-- Terminology: words that could mean two things
-- Done-criteria: how anyone knows it is finished
+Scan the prompt and the facts for gaps: scope, actors, data, UX, integrations, error handling, constraints, ambiguous terms, and done-criteria.
 
 For each gap, decide: does the answer change scope, or is there no reasonable default? If yes, it is an open decision. If no, make an informed guess and record it under `## Assumptions`. Prefer guessing. A ticket with five good assumptions beats a user with fifteen questions.
 
@@ -131,4 +121,3 @@ Each decision has 2-4 options, and the recommended option comes first with "(Rec
 2. Write only inside `specs_dir`. Never touch code.
 3. Facts come from the code; decisions go to the user; everything else becomes an assumption. The ticket body never presumes an open decision.
 4. No design: no file paths, APIs, or code in the ticket body.
-5. Do not invoke other agents. Orchestration belongs to `/spec`.

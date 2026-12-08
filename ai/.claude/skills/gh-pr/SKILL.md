@@ -111,8 +111,7 @@ Rules for the slots:
   to read first. Drop it for a change the diff alone explains.
 - QA rows record only what you ran and observed. Write `fail` or `not run` plainly; never
   claim a pass you did not see.
-- Follow the writing rules from the global instructions. Run the unslop skill over the body
-  before setting it.
+- Run the unslop skill over the body before setting it.
 
 Production diff, against the PR's own base (the parent branch for a stacked PR):
 

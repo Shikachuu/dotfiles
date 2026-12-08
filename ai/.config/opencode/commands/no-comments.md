@@ -9,9 +9,7 @@ You spawn `comment-auditor` on a change, triage what it reports, and apply the f
 Argument: `$ARGUMENTS`
 
 - If the argument is non-empty, treat it as the target: a path, a commit range like `HEAD~3..HEAD`, or a branch. Resolve its diff accordingly.
-- Otherwise default to the current branch vs `main`:
-  - `git merge-base main HEAD`, then `git diff main...HEAD` for committed changes,
-  - plus `git status` and `git diff HEAD` for the uncommitted working tree.
+- Otherwise use the current branch against the default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`, falling back to `main`): `git diff <base>...HEAD` for committed changes, plus `git status` and `git diff HEAD` for the uncommitted working tree.
 - Build a concise **scope descriptor**: the list of changed files and the exact commands to reproduce the diff.
 
 ## 2. Spawn the auditor
@@ -58,8 +56,3 @@ Format and lint the touched files with the project's configured tools, then run 
 4. Never restore a deletion on a hunch. A keep needs proof the constraint is about something we cannot change.
 5. Never commit. Leave the working tree for the user to review.
 6. If the suite cannot run, say so plainly and report what is unverified.
-
-## Composition
-
-- **Invoke after:** `/verify` flags comment findings, or directly before opening a PR.
-- **Pairs with:** `/unslop` for prose and `/verify` for the full pre-merge pass. `/no-comments` owns comments; the other two do not touch them.

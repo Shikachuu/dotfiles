@@ -1,16 +1,16 @@
 ---
 name: unslop
-description: Use when editing, reviewing, or rewriting existing prose so it stops reading as AI-generated - docs, READMEs, PR and commit bodies, release notes, changelogs, blog posts, drafts. Activate when the user says "unslop this", "de-slop this", "remove the AI tells", "this reads like ChatGPT", "this sounds like an LLM wrote it", "make this sound human", "why does this sound so generated", "clean up the writing", "do a style pass", "tighten this doc", "review the prose", or "cut the em dashes". Do not use for code refactoring, translation, or writing new content from scratch.
+description: Use when writing, editing, reviewing, or rewriting prose so it does not read as AI-generated - docs, READMEs, PR and commit bodies, release notes, changelogs, blog posts, drafts. Activate when the user says "unslop this", "de-slop this", "remove the AI tells", "this reads like ChatGPT", "this sounds like an LLM wrote it", "make this sound human", "why does this sound so generated", "clean up the writing", "do a style pass", "tighten this doc", "review the prose", or "cut the em dashes". Do not use for code refactoring or translation.
 ---
 
 # Unslop
 
-Edit text to remove AI patterns.
+Write or edit prose without AI patterns.
 
 ## Process
 
 1. Scan for the patterns below.
-2. Rewrite. Preserve meaning, match intended tone.
+2. Write or rewrite. Preserve meaning, match intended tone.
 3. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.
 
 ## Patterns to detect and fix
@@ -33,13 +33,13 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
 ### Style
 
-13. **Em dash overuse.** Avoid em dashes entirely. Use periods or commas only (no parentheses, no en dashes, no hyphen-as-dash substitutes). If a thought needs separation, end the sentence or use a comma.
+13. **Em and en dashes.** Never use them. Use a spaced hyphen (` - `) instead, or end the sentence.
 14. **Colon overuse.** Colons are fine before a list or example. Not as mid-sentence connectors. "If you're coming from traditional automation: instead of registering event handlers, you describe conditions" adds nothing with the colon. Rewrite to let the point stand on its own without comparison framing. "Describing when the scheduler should fire works best as plain English." Same meaning, no crutch punctuation.
 15. **Boldface overuse.** Don't bold every proper noun or acronym.
-16. **Inline-header lists.** The tell is a bold label and colon that restates the line: "**Performance:** Performance improved...". Convert those to prose. A bold lead-in that ends in a period, names the item, and is followed by genuinely new detail ("**Schema in TypeScript.** Tables live in one file.") is fine, not a tell.
+16. **Inline-header lists.** Prefer bullets over paragraphs, but the bullet states its point directly. The tell is a bold label and colon that restates the line: "**Performance:** Performance improved...". Convert those to prose. A bold lead-in that ends in a period, names the item, and is followed by genuinely new detail ("**Schema in TypeScript.** Tables live in one file.") is fine, not a tell.
 17. **Title case headings.** Use sentence case.
 18. **Decorative emojis.** Remove from headings and bullets.
-19. **Curly quotes.** Replace with straight quotes.
+19. **Non-ASCII punctuation.** Replace curly quotes with straight quotes and unicode arrows with `->`.
 
 ### Communication artifacts
 
@@ -64,7 +64,7 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast" or the number. "significantly improves" becomes the measured delta. An adverb propping up a weak verb means the verb is wrong.
 31. **Prefer the plain word.** "utilize" becomes "use", "leverage" becomes "use", "facilitate" becomes "help", "numerous" becomes "many", "in the event that" becomes "if". The fancier synonym is rarely clearer.
 32. **Mannered prose.** Metaphor or flourish where a literal phrase exists: aphorisms ("wire it or delete it"), rhetorical fragments for effect, personified code ("the plan holds it"), figurative verbs ("rides along", "stands on"), stock framing phrases. "A dial worth turning" becomes "a parameter worth varying". Say what you mean. Rule 26 covers the metaphor nouns.
-33. **Over-compression.** Dropped articles, verbless fragments, symbol-speak, and abbreviations that make the reader decode instead of read. "Parser rejects bad date -> exit 2, no write" becomes "The parser rejects a bad date, exits with code 2, and writes nothing." Write whole sentences with their articles and verbs, and spell out arrows and abbreviations.
+33. **Over-compression.** Dropped articles, verbless fragments, and abbreviations that make the reader decode instead of read. "Parser rejects bad date, exit 2, no write" becomes "The parser rejects a bad date, exits with code 2, and writes nothing." Write whole sentences with their articles and verbs, and spell out abbreviations. `->` is fine for a sequence of steps.
 
 ## Don't
 

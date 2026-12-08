@@ -1,7 +1,7 @@
 ---
 description: Parallel pre-merge verification. Fans out code-reviewer, test-engineer, comment-auditor, merge-risk, and edge-case-hunter as subagents, then synthesizes one unified verdict.
-argument-hint: "[path | commit-range | branch | PR] (optional; defaults to current branch vs main)"
-allowed-tools: Task, Read, Grep, Glob, Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git merge-base:*)
+argument-hint: "[path | commit-range | branch | PR] (optional; defaults to current branch vs the default branch)"
+allowed-tools: Task, Read, Grep, Glob, Bash(git diff:*), Bash(git status:*), Bash(git log:*), Bash(git merge-base:*), Bash(git symbolic-ref:*)
 ---
 
 You are the verification coordinator. Your job is to scope the change, dispatch five reviewers in parallel, and synthesize their reports into one verdict. **You do not review the code yourself**. The subagents do that.
@@ -11,9 +11,7 @@ You are the verification coordinator. Your job is to scope the change, dispatch 
 Argument: `$ARGUMENTS`
 
 - If the argument is non-empty, treat it as the review target: a path, a commit range like `HEAD~3..HEAD`, a branch, or a PR ref. Resolve its diff accordingly.
-- Otherwise default to the current branch vs `main`:
-  - `git merge-base main HEAD`, then `git diff main...HEAD` for committed changes,
-  - plus `git status` and `git diff HEAD` for the uncommitted working tree.
+- Otherwise use the current branch against the default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`, falling back to `main`): `git diff <base>...HEAD` for committed changes, plus `git status` and `git diff HEAD` for the uncommitted working tree.
 - Build a concise **scope descriptor**: the list of changed files and the exact commands to reproduce the diff. You will hand the *same* descriptor to all five subagents so they review identical changes.
 
 ## 2. Fan out in parallel
@@ -28,7 +26,7 @@ Launch **all five** subagents in a **single message with five Task calls** so th
 
 Pass **no** `model` parameter on any Task call. Each agent declares its own `model` and `effort` in frontmatter, and a per-invocation `model` would override it.
 
-Each agent already owns its output template (code-reviewer: five dimensions + Verification Story; test-engineer: five dimensions + Smoke Test Result + Coverage Gaps; comment-auditor: MUST KILL + Correctness + Kept; merge-risk: five category verdicts + Merge risk rating; edge-case-hunter: Critical / Important / Nit findings + Deletions + Handled but untested + Declined to judge). Do not redefine those. Just pass scope and collect all five reports.
+Each agent owns its output template. Do not redefine it. Pass scope and collect all five reports.
 
 ## 3. Synthesize one unified report
 
@@ -91,5 +89,5 @@ After all five return, merge them:
 - Run `/no-comments` to apply these.
 
 ### What's Done Well
-- [at least one, from any subagent]
+- [from any subagent, or "none"]
 ```

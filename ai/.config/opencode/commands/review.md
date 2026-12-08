@@ -6,36 +6,18 @@ You are the review coordinator. Your job is to scope the change, dispatch five r
 
 `/review` differs from `/verify` in two ways: the output is a flat list of lowercase one-line comments instead of a sectioned verdict, and `comment-auditor` runs in its lenient review mode. Same agents, same scope, same severity merge.
 
-## 1. Establish scope (once)
+## 1-2. Scope and fan out
 
-Argument: `$ARGUMENTS`
+Read `~/.config/opencode/commands/verify.md` and run its steps 1 and 2 with these changes:
 
-- If the argument is non-empty, treat it as the review target: a path, a commit range like `HEAD~3..HEAD`, a branch, or a PR ref. Resolve its diff accordingly. A PR ref needs its head checked out locally; otherwise the subagents cite the local tree and the line numbers are wrong.
-- Otherwise default to the current branch vs `main`:
-  - `git merge-base main HEAD`, then `git diff main...HEAD` for committed changes,
-  - plus `git status` and `git diff HEAD` for the uncommitted working tree.
-- Build a concise **scope descriptor**: the list of changed files and the exact commands to reproduce the diff. You will hand the *same* descriptor to all five subagents so they review identical changes.
-
-## 2. Fan out in parallel
-
-Launch **all five** subagents in one step so they run concurrently with isolated context. Call the `subagent` tool five times:
-
-- `agent: code-reviewer` with prompt: "Review the following changes under /review and return your standard report. Scope: <scope descriptor>."
-- `agent: test-engineer` with prompt: "Assess the testing of the following changes, run the suite, and smoke-test them; return your standard report. Scope: <scope descriptor>."
-- `agent: comment-auditor` with prompt: "Audit the comments in the following changes under /review (review mode) and return your standard report. Scope: <scope descriptor>."
-- `agent: merge-risk` with prompt: "Assess the merge risk of the following changes and return your standard report. Scope: <scope descriptor>."
-- `agent: edge-case-hunter` with prompt: "Trace the edge cases of the following changes and return your standard report. Scope: <scope descriptor>."
-
-Pass **no** `model` argument on any call. Each agent declares its own `model` in frontmatter, and a per-call `model` would override it.
-
-Each agent owns its output template. Do not redefine those. Pass scope and collect all five reports.
+- A PR ref needs its head checked out locally; otherwise the subagents cite the local tree and the line numbers are wrong.
+- The code-reviewer prompt says `/review` instead of `/verify`.
+- The comment-auditor prompt is: "Audit the comments in the following changes under /review (review mode) and return your standard report. Scope: <scope descriptor>."
 
 ## 3. Merge the findings
 
-Merge severities the same way `/verify` does:
+Merge the reports as `/verify` step 3 does (category mapping, Deletions, one finding per issue, never downgrade), then:
 
-- One combined Critical / Important / Nit list. Map the comment-auditor's categories in: `Correctness` -> Critical, `MUST KILL` -> Important, `Nit` -> Nit. Carry the edge-case-hunter's Deletions in at the severity each one states, cited at its pre-change `file:line`.
-- When several agents flag the same `file:line` or issue, merge into one finding. Keep the higher severity. Never downgrade.
 - From merge-risk, carry every Critical and Important gap (`pr:` when it has no line). Among its Nits, keep only gaps that map to a concrete ask: missing proof (screenshot, recording, profile), a one-way door, a swallowed error. Drop the rating and the five category verdicts.
 - From edge-case-hunter, drop Declined to judge. Turn Handled but untested items into test-file comments and drop any that duplicate a test-engineer coverage gap. Its no-tests or not-code note goes into the `tests:` line.
 - From test-engineer, turn coverage gaps into comments on the test file. When no test file exists, cite the source file or `pr:`. Keep the Smoke Test Result for the `tests:` line. A failing suite is an Important `pr:` finding on top of the `tests:` line.
@@ -86,8 +68,6 @@ nice: the retry around the s3 upload is tested w/ a real timeout, good catch
 ## Rules
 
 1. Don't review the code yourself. You scope, dispatch, and rewrite.
-2. Launch all five subagents in one step so they run in parallel with isolated context.
-3. Pass all five reviewers the identical scope descriptor.
-4. `/review` is read-only. Never edit code, tests, or comments, and never post to GitHub. The user pastes the lines they want.
-5. Severity is never downgraded when rewriting. A Critical stays at the top of the list without a `nit:` prefix.
-6. If a subagent couldn't run (e.g. the suite is unrunnable), say so in the `tests:` line or a `pr:` line. Never imply verification that didn't happen.
+2. `/review` is read-only. Never edit code, tests, or comments, and never post to GitHub. The user pastes the lines they want.
+3. Severity is never downgraded when rewriting. A Critical stays at the top of the list without a `nit:` prefix.
+4. If a subagent couldn't run (e.g. the suite is unrunnable), say so in the `tests:` line or a `pr:` line. Never imply verification that didn't happen.

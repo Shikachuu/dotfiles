@@ -1,0 +1,9 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "*": hash-pin
+  self-repository:
+    disable: true
+  undocumented-permissions:
+    disable: true
